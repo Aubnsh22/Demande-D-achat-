@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GreenDrop : Solutions intelligentes pour la gestion de l'eau avec capteurs de fuite, irrigation connectée et suivi via application mobile. Économisez l'eau dès aujourd'hui !">
+    <meta name="keywords" content="gestion de l'eau, capteurs de fuite, irrigation connectée, économie d'eau, GreenDrop, technologie durable">
+    <meta name="author" content="GreenDrop">
+    <title>GreenDrop - Solutions intelligentes pour la gestion de l'eau</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(180deg, #f0f4f8, #d1e8e2); }
+        .futuristic-glow { box-shadow: 0 0 20px rgba(76, 175, 80, 0.5); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .particle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 overflow-x-hidden">
+    <!-- Three.js Particle Background -->
+    <canvas id="particle-bg" class="particle-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md shadow fixed w-full z-20">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/150x50?text=GreenDrop+Logo" alt="GreenDrop Logo" class="h-12 futuristic-glow">
+            </div>
+            <nav class="flex items-center space-x-6">
+                <a href="#products" class="text-gray-600 hover:text-green-500 transition">Nos Produits</a>
+                <a href="#why" class="text-gray-600 hover:text-green-500 transition">Pourquoi GreenDrop</a>
+                <a href="#contact" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 futuristic-glow transition">Demander une démo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4 animate-hero-text">Gérez votre eau intelligemment. Économisez. Protégez.</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 animate-hero-text delay-200">Solutions connectées pour un avenir durable avec GreenDrop.</p>
+            <a href="#contact" class="bg-green-500 text-white px-6 py-3 rounded-full hover:bg-green-600 futuristic-glow transition animate-hero-text delay-400">Demander une démo gratuite</a>
+            <div class="mt-10">
+                <video class="mx-auto w-full max-w-3xl rounded-lg shadow-lg futuristic-glow" autoplay loop muted>
+                    <source src="https://via.placeholder.com/800x450.mp4?text=Demo+Video" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 animate-slide-up">Nos Produits</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-white/80 backdrop-blur-sm rounded-lg shadow-lg hover-scale futuristic-glow animate-slide-up">
+                    <i class="fas fa-water text-green-500 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Capteurs de fuite</h3>
+                    <p class="text-gray-600">Détection en temps réel des fuites avec alertes instantanées sur votre smartphone.</p>
+                </div>
+                <div class="p-6 bg-white/80 backdrop-blur-sm rounded-lg shadow-lg hover-scale futuristic-glow animate-slide-up delay-200">
+                    <i class="fas fa-sprinkler text-green-500 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Irrigation connectée</h3>
+                    <p class="text-gray-600">Arrosage intelligent adapté à la météo pour un jardin durable.</p>
+                </div>
+                <div class="p-6 bg-white/80 backdrop-blur-sm rounded-lg shadow-lg hover-scale futuristic-glow animate-slide-up delay-400">
+                    <i class="fas fa-mobile-alt text-green-500 text-5xl mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Application mobile</h3>
+                    <p class="text-gray-600">Suivez et optimisez votre consommation d'eau en un clic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-green-50/80 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 animate-slide-up">Ce que disent nos clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 bg-white/90 rounded-lg shadow-lg futuristic-glow animate-slide-up">
+                    <p class="text-gray-600 italic">"GreenDrop a réduit ma facture d'eau de 35% tout en protégeant mon jardin."</p>
+                    <p class="mt-4 font-semibold">Sophie L., Propriétaire</p>
+                </div>
+                <div class="p-6 bg-white/90 rounded-lg shadow-lg futuristic-glow animate-slide-up delay-200">
+                    <p class="text-gray-600 italic">"Les capteurs m'ont sauvé d'une inondation coûteuse. Technologie incroyable !"</p>
+                    <p class="mt-4 font-semibold">Marc T., Entrepreneur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why GreenDrop Section -->
+    <section id="why" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 animate-slide-up">Pourquoi GreenDrop ?</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 p-6 animate-slide-up">
+                    <p class="text-gray-600 mb-4">GreenDrop réinvente la gestion de l'eau avec des technologies futuristes pour un monde durable.</p>
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Technologie connectée intuitive</li>
+                        <li>Support client 24/7</li>
+                        <li>Engagement pour l'environnement</li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 p-6">
+                    <img src="https://via.placeholder.com/500x300?text=GreenDrop+Solution" alt="Solution GreenDrop" class="rounded-lg shadow-lg futuristic-glow hover-scale">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-green-500/90 backdrop-blur-sm text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12 animate-slide-up">Nos résultats parlent d'eux-mêmes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="animate-stats">
+                    <p class="text-5xl font-bold">12 000</p>
+                    <p class="text-lg">Litres économisés par foyer par an</p>
+                </div>
+                <div class="animate-stats delay-200">
+                    <p class="text-5xl font-bold">95%</p>
+                    <p class="text-lg">De satisfaction client</p>
+                </div>
+                <div class="animate-stats delay-400">
+                    <p class="text-5xl font-bold">10 000+</p>
+                    <p class="text-lg">Utilisateurs dans le monde</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 animate-slide-up">Demandez votre devis gratuit</h2>
+            <div class="max-w-lg mx-auto bg-white/80 backdrop-blur-sm p-8 rounded-lg shadow-lg futuristic-glow">
+                <div class="space-y-4">
+                    <input type="text" placeholder="Nom" class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-green-500 futuristic-glow">
+                    <input type="email" placeholder="Email" class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-green-500 futuristic-glow">
+                    <textarea placeholder="Votre message" class="w-full p-3 border rounded focus:outline-none focus:ring-2 focus:ring-green-500 futuristic-glow" rows="4"></textarea>
+                    <button class="w-full bg-green-500 text-white p-3 rounded hover:bg-green-600 futuristic-glow transition">Envoyer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800/90 backdrop-blur-md text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">GreenDrop</h3>
+                    <p class="text-gray-400">Solutions intelligentes pour un avenir durable.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Liens</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#products" class="text-gray-400 hover:text-green-500 transition">Nos Produits</a></li>
+                        <li><a href="#why" class="text-gray-400 hover:text-green-500 transition">Pourquoi GreenDrop</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-green-500 transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Nous suivre</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-green-500 futuristic-glow"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-green-500 futuristic-glow"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-green-500 futuristic-glow"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-gray-400 mt-8">© 2025 GreenDrop. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations and Particles -->
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero text animation
+        gsap.from(".animate-hero-text", {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // Slide-up animation for sections
+        gsap.utils.toArray(".animate-slide-up").forEach((element, i) => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: i * 0.2,
+                ease: "power3.out"
+            });
+        });
+
+        // Stats counter animation
+        gsap.utils.toArray(".animate-stats").forEach((element, i) => {
+            gsap.from(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                opacity: 0,
+                scale: 0.8,
+                duration: 1,
+                delay: i * 0.2,
+                ease: "elastic.out(1, 0.5)"
+            });
+        });
+
+        // Three.js Particle Background
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('particle-bg'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const particles = new THREE.BufferGeometry();
+        const particleCount = 500;
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount * 3; i += 3) {
+            positions[i] = (Math.random() - 0.5) * 100;
+            positions[i + 1] = (Math.random() - 0.5) * 100;
+            positions[i + 2] = (Math.random() - 0.5) * 100;
+            colors[i] = 0.3; colors[i + 1] = 0.7; colors[i + 2] = 0.3; // Greenish particles
+        }
+
+        particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        particles.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const particleMaterial = new THREE.PointsMaterial({ size: 0.5, vertexColors: true });
+        const particleSystem = new THREE.Points(particles, particleMaterial);
+        scene.add(particleSystem);
+
+        camera.position.z = 50;
+
+        function animateParticles() {
+            requestAnimationFrame(animateParticles);
+            particleSystem.rotation.y += 0.001;
+            renderer.render(scene, camera);
+        }
+        animateParticles();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+</body>
+</html>
